@@ -6,7 +6,7 @@ ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
 usage() {
   cat <<'EOF'
-Vietnam PDPD Privacy Audit Runner (POSIX Bash)
+Vietnam PDPD Privacy Audit Runner (Luat 91/2025/QH15 & ND 356/2025/ND-CP)
 
 Usage:
   ./scripts/run_pdpd_audit.sh [mode] [target] [extra-args...]

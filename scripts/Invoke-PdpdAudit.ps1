@@ -1,8 +1,9 @@
 <#
 .SYNOPSIS
-    Vietnam PDPD Privacy Audit PowerShell Runner (Decree 13/2023/ND-CP & PDP Law 2025/2026).
+    Vietnam PDPD Privacy Audit PowerShell Runner (Luat 91/2025/QH15 & Nghi dinh 356/2025/ND-CP).
 .DESCRIPTION
-    Runs PDPD compliance audits, consent/cookie scans, or DPIA checklist generation
+    Runs PDPD compliance audits (including Article 41 SME exemption & dual SLA checks),
+    consent/cookie/OUTDATED_LAW scans, or DPIA checklist generation
     with zero external dependencies on Windows PowerShell / PowerShell 7+.
 .PARAMETER Mode
     Execution mode: Audit (default), Dpia, or Consent.

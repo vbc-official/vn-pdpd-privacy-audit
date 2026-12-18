@@ -1,22 +1,23 @@
 {
   "name": "vn-pdpd-privacy-audit",
-  "displayName": "Kiểm toán Bảo vệ Dữ liệu Cá nhân Việt Nam (NĐ 13/2023 & Luật BVDLCN)",
-  "version": "1.0.0",
-  "description": "Kiểm toán tuân thủ Bảo vệ dữ liệu cá nhân Việt Nam (NĐ 13/2023/NĐ-CP & Luật BVDLCN 2025/2026), quét consent/cookie và tạo hồ sơ DPIA chuẩn NĐ 30/2020.",
+  "displayName": "Kiểm toán Bảo vệ Dữ liệu Cá nhân Việt Nam (Luật 91/2025/QH15 & NĐ 356/2025/NĐ-CP)",
+  "version": "2.0.0",
+  "description": "Kiểm toán tuân thủ Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 & Nghị định 356/2025/NĐ-CP (thay NĐ 13/2023): quét consent/cookie, xét miễn trừ SME Điều 41 và tạo hồ sơ DPIA NĐ 30.",
   "repository": "https://github.com/vbc-official/vn-pdpd-privacy-audit",
   "license": "MIT",
   "author": "Cộng đồng Doanh nghiệp Việt Nam (VBC)",
   "keywords": [
     "vietnam",
     "pdpd",
-    "nd13-2023",
+    "luat-91-2025",
+    "nd356-2025",
     "dpia",
     "privacy-audit",
     "nd30-2020"
   ],
   "suggestedPrompts": [
-    "Kiểm toán file cấu hình hoặc chính sách bảo mật HTML theo 11 nội dung Điều 13 NĐ 13/2023/NĐ-CP",
-    "Quét banner cookie, ô tích đồng ý (consent) và các mã theo dõi bên thứ ba theo Điều 11",
-    "Tạo checklist Hồ sơ đánh giá tác động xử lý dữ liệu cá nhân (DPIA) và chuyển dữ liệu ra nước ngoài (Điều 24-25)"
+    "Kiểm toán file cấu hình JSON hoặc chính sách bảo mật HTML theo Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP",
+    "Quét banner cookie, ô tích đồng ý (consent) và trình theo dõi hành vi (dữ liệu nhạy cảm theo NĐ 356/2025/NĐ-CP)",
+    "Đánh giá miễn trừ SME/Startup/HKD Điều 41 NĐ 356/2025 và tạo hồ sơ DPIA nộp Cục A05 trong 60 ngày"
   ]
 }

@@ -1,8 +1,8 @@
 {
   "organization": {
-    "name": "Cong ty TNHH Example Vietnam",
+    "name": "Công ty TNHH Example Vietnam",
     "tax_id": "0100000000",
-    "address": "Tang 10, Toa nha Example, 01 Pho Hue, Quan Hai Ba Trung, Ha Noi",
+    "address": "Tầng 10, Tòa nhà Example, 01 Phố Huế, Quận Hai Bà Trưng, Hà Nội",
     "website": "https://example.vn",
     "dpo_name": "Nguyen Van A",
     "dpo_email": "dpo@example.vn",
@@ -11,35 +11,41 @@
   "application": {
     "name": "Example Portal",
     "type": "web",
+    "is_sme_or_startup": false,
+    "is_data_processing_service": false,
     "processes_sensitive_data": true,
     "processes_children_data": false,
     "estimated_subjects": 25000
   },
   "data_categories": {
     "basic": [
-      "Ho va ten",
+      "Họ và tên",
       "Email",
-      "So dien thoai",
-      "Dia chi IP",
-      "Lich su dang nhap"
+      "Số điện thoại",
+      "Địa chỉ IP"
     ],
     "sensitive": [
-      "Thong tin tai khoan ngan hang / thanh toan"
+      "Thông tin tài khoản ngân hàng / thanh toán",
+      "Lịch sử đăng nhập và giao dịch ngân hàng",
+      "Dữ liệu theo dõi hành vi trên không gian mạng"
     ]
   },
   "processing": {
     "purposes": [
-      "Cung cap dich vu tai khoan va xac thuc nguoi dung",
-      "Xu ly thanh toan va xuat hoa don dien tu",
-      "Cham soc khach hang va ho tro ky thuat"
+      "Cung cấp dịch vụ tài khoản và xác thực người dùng",
+      "Xử lý thanh toán và xuất hóa đơn điện tử",
+      "Chăm sóc khách hàng và hỗ trợ kỹ thuật"
     ],
     "methods": [
-      "Thu thap qua bieu mau dang ky truc tuyen",
-      "Ma hoa TLS 1.3 khi truyen tai va AES-256 khi luu tru",
-      "Kiem soat truy cap theo vai tro (RBAC)"
+      "Thu thập qua biểu mẫu đăng ký trực tuyến",
+      "Mã hóa TLS 1.3 khi truyền tải và AES-256 khi lưu trữ",
+      "Kiểm soát truy cập theo vai trò (RBAC)"
     ],
     "retention_months": 36,
-    "deletion_sla_hours": 72
+    "response_sla_working_days": 2,
+    "deletion_completion_sla_days": 20,
+    "update_cycle_months": 6,
+    "major_change_notify_days": 10
   },
   "consent": {
     "explicit_checkbox": true,
@@ -52,13 +58,13 @@
   "third_parties": [
     {
       "name": "Example Cloud Hosting Pte. Ltd.",
-      "role": "Data Processor (Cloud Infrastructure)",
+      "role": "Bên xử lý dữ liệu (Hạ tầng đám mây)",
       "country": "Singapore",
       "dpa_signed": true
     },
     {
       "name": "Example Analytics Corp.",
-      "role": "Analytics Provider",
+      "role": "Nhà cung cấp phân tích hành vi",
       "country": "United States",
       "dpa_signed": true
     }
@@ -67,9 +73,9 @@
     "enabled": true,
     "destination_countries": ["Singapore", "United States"],
     "safeguards": [
-      "Data Processing Agreement (DPA) with Standard Contractual Clauses",
-      "End-to-end TLS encryption and customer-managed keys",
-      "Access restricted to authorized personnel under NDA"
+      "Thỏa thuận xử lý dữ liệu (DPA) kèm Điều khoản hợp đồng tiêu chuẩn (SCC)",
+      "Mã hóa đầu cuối TLS 1.3 và khóa quản lý bởi khách hàng",
+      "Giới hạn quyền truy cập cho nhân sự được ủy quyền theo NDA"
     ],
     "a05_filing_prepared": true
   },

@@ -1,48 +1,58 @@
-# DPIA & Cross-Border Data Transfer Guide (Decree 13/2023/ND-CP)
+# Hướng dẫn Lập Hồ sơ DPIA và Chuyển Dữ liệu ra Nước ngoài (Luật 91/2025/QH15 & Nghị định 356/2025/NĐ-CP)
 
-This guide outlines the mandatory structure and filing requirements for:
-1. **DPIA** - Ho so Danh gia tac dong xu ly du lieu ca nhan (Article 24, Decree 13/2023/ND-CP)
-2. **Cross-Border Transfer Impact Assessment** - Ho so Danh gia tac dong chuyen du lieu ca nhan ra nuoc ngoai (Article 25, Decree 13/2023/ND-CP)
+Tài liệu này hướng dẫn cấu trúc bắt buộc, điều kiện miễn trừ và quy trình nộp hồ sơ cho Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao (**Cục A05 - Bộ Công an**) theo **Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15** (hiệu lực 01/01/2026) và **Nghị định số 356/2025/NĐ-CP** (hiệu lực 01/01/2026, thay thế Nghị định 13/2023/NĐ-CP):
 
-## 1. When Is a DPIA Required?
+1. **Hồ sơ Đánh giá tác động xử lý dữ liệu cá nhân (DPIA)**.
+2. **Hồ sơ Đánh giá tác động chuyển dữ liệu cá nhân ra nước ngoài**.
 
-Every Data Controller, Data Controller-and-Processor, and Data Processor must prepare and maintain a DPIA from the start of personal data processing and submit 01 original copy to the **Department of Cybersecurity and High-Tech Crime Prevention (A05 - Ministry of Public Security)** within **60 days** of commencing processing.
+## 1. Đối tượng Lập hồ sơ và Điều kiện Miễn trừ (Điều 41 NĐ 356/2025/NĐ-CP)
 
-## 2. Mandatory DPIA Contents (Article 24)
+Mọi Bên kiểm soát dữ liệu, Bên kiểm soát và xử lý dữ liệu, Bên xử lý dữ liệu phải lập và lưu giữ hồ sơ DPIA từ thời điểm bắt đầu xử lý, đồng thời nộp **01 bản gốc** cho **Cục A05 (Bộ Công an)** trong thời hạn **60 ngày**.
 
-1. **Organization Details**: Legal name, address, tax/enterprise code, phone, email, website, and DPO contact.
-2. **Processing Purposes & Legal Basis**: Specific purposes and consent/statutory basis.
-3. **Data Categories & Volume**: Basic vs. sensitive data, estimated number of data subjects, and whether children's data is processed.
-4. **Processing Methods & Third Parties**: Data flow, processors, sub-processors, and retention duration.
-5. **Risk Assessment & Safeguards**:
-   - Technical controls: TLS in transit, AES-256 at rest, RBAC, MFA, audit logging, pseudonymization.
-   - Organizational controls: DPO appointment, staff NDA/training, incident response plan (72-hour breach notification).
-6. **Data Subject Rights Workflow**: How users exercise access, correction, deletion, restriction, and consent withdrawal within 72 hours.
-7. **Retention & Destruction**: Automated purge schedules and secure erasure procedures.
+**Quy tắc miễn trừ 5 năm (Điều 41 Nghị định 356/2025/NĐ-CP):**
+Doanh nghiệp nhỏ và vừa (SME), doanh nghiệp khởi nghiệp sáng tạo (Startup), doanh nghiệp siêu nhỏ và hộ kinh doanh (HKD) được miễn trừ nghĩa vụ lập/nộp DPIA và chỉ định nhân sự DPO trong 5 năm đầu, **TRỪ KHI** phát sinh một trong 3 điều kiện:
+- Kinh doanh dịch vụ xử lý dữ liệu cá nhân; HOẶC
+- Xử lý dữ liệu cá nhân nhạy cảm (bao gồm theo dõi hành vi trên không gian mạng, lịch sử đăng nhập/giao dịch ngân hàng, chứng khoán, bảo hiểm, thông tin vi phạm pháp luật); HOẶC
+- Xử lý dữ liệu của từ **100.000 chủ thể dữ liệu trở lên**.
 
-## 3. When Is a Cross-Border Transfer Impact Assessment Required?
+## 2. Nội dung Bắt buộc của Hồ sơ DPIA
 
-Under Article 25, a Cross-Border Transfer Impact Assessment is required whenever personal data of Vietnamese citizens is:
-- Stored on servers located outside Vietnam (e.g., AWS Singapore/US, GCP, Azure, SaaS CRMs);
-- Transferred to an overseas parent company, affiliate, vendor, or analytics provider;
-- Accessed remotely from outside Vietnam by overseas staff or support engineers.
+1. **Thông tin Tổ chức và DPO**: Tên pháp nhân, địa chỉ trụ sở, mã số doanh nghiệp, website, thông tin liên hệ nhân sự/bộ phận DPO.
+2. **Mục đích và Cơ sở Pháp lý**: Chi tiết mục đích xử lý và căn cứ pháp lý (sự đồng ý rõ ràng hoặc trường hợp luật định).
+3. **Phân loại Dữ liệu và Quy mô**:
+   - Dữ liệu cơ bản (đã loại bỏ CMND 9 số cũ, MST riêng lẻ, BHXH riêng lẻ).
+   - Dữ liệu nhạy cảm (bao gồm theo dõi hành vi trực tuyến, lịch sử giao dịch/đăng nhập ngân hàng, chứng khoán, bảo hiểm, mọi hành vi vi phạm pháp luật).
+   - Số lượng chủ thể dữ liệu dự kiến và việc xử lý dữ liệu trẻ em (nếu có).
+4. **Cách thức Xử lý và Bên thứ ba**: Luồng dữ liệu, bên xử lý, bên thứ ba và thời gian lưu trữ.
+5. **Đánh giá Rủi ro và Biện pháp Bảo vệ**:
+   - Biện pháp kỹ thuật: Mã hóa TLS 1.3 khi truyền tải, AES-256 khi lưu trữ, kiểm soát truy cập theo vai trò (RBAC), MFA, nhật ký kiểm toán.
+   - Biện pháp tổ chức: Chỉ định DPO, cam kết bảo mật (NDA), quy trình ứng phó sự cố (thông báo Cục A05 trong 72 giờ).
+6. **Quy trình Thực hiện Quyền Chủ thể Dữ liệu (SLA kép)**:
+   - Phản hồi ban đầu trong vòng **<= 02 ngày làm việc**.
+   - Hoàn tất xóa toàn bộ dữ liệu (bao gồm tại bên xử lý và bên thứ ba) trong vòng **<= 20 ngày**.
+   - Nghiêm cấm khôi phục dữ liệu đã xóa.
 
-Submission deadline: **60 days** from the date of transfer to **A05 (Ministry of Public Security)**, with updates required within **10 days** of material changes (Article 26).
+## 3. Hồ sơ Đánh giá Tác động Chuyển Dữ liệu ra Nước ngoài
 
-## 4. Mandatory Cross-Border Transfer Contents (Article 25)
+Bắt buộc lập và nộp **01 bản gốc** cho **Cục A05** trong vòng **60 ngày** kể từ ngày chuyển dữ liệu khi dữ liệu cá nhân của công dân Việt Nam được:
+- Lưu trữ trên máy chủ đặt ngoài lãnh thổ Việt Nam (AWS Singapore/US, GCP, Azure, hệ thống SaaS nước ngoài);
+- Chuyển giao cho công ty mẹ, chi nhánh, đối tác hoặc nhà cung cấp phân tích/quảng cáo ở nước ngoài;
+- Truy cập từ xa bởi nhân sự hoặc kỹ sư vận hành ở ngoài lãnh thổ Việt Nam.
 
-1. **Transferor & Recipient Details**: Full legal names, jurisdictions, addresses, and contact points of both Vietnamese sender and foreign recipient(s).
-2. **Purpose & Categories**: Specific data fields transferred and why cross-border transfer is necessary.
-3. **Destination Countries & Cloud Regions**: Exact countries/regions where data is stored or processed.
-4. **Binding Transfer Safeguards**: Data Processing Agreements (DPA), Standard Contractual Clauses (SCCs), encryption key management, and access controls.
-5. **Written Consent Proof**: Confirmation that data subjects were notified of and consented to cross-border transfer.
-6. **Annual / Ad-hoc Review**: Audit schedule and mechanism to suspend transfer if ordered by A05.
+Nội dung hồ sơ gồm: thông tin bên chuyển và bên nhận ở nước ngoài, mục đích và loại dữ liệu chuyển giao, quốc gia/vùng cloud lưu trữ, thỏa thuận xử lý dữ liệu (DPA/SCC) ràng buộc, bằng chứng sự đồng ý của chủ thể dữ liệu và cơ chế tạm dừng chuyển dữ liệu theo yêu cầu của Cục A05.
 
-## 5. Decree 30/2020/ND-CP Formatting Rules for Vietnamese Filings
+## 4. Thời hạn Nộp, Phản hồi, Cập nhật và Mức Phạt
 
-When printing or exporting formal Vietnamese compliance documents (Privacy Policy, DPIA, Consent Form):
-- **Paper size**: A4 (210mm x 297mm)
-- **Margins**: Top 20-25mm, Bottom 20-25mm, Left 30-35mm, Right 15-20mm
-- **Typography**: Times New Roman, 13-14pt body text, 1.3-1.5 line spacing
-- **Header**: Organization name (left) and `CONG HOA XA HOI CHU NGHIA VIET NAM / Doc lap - Tu do - Hanh phuc` (right)
-- **Footer**: Signature block (`DAI DIEN TO CHUC` / `NGUOI LAP HO SO`) with date and place.
+- **Nộp hồ sơ ban đầu**: **01 bản gốc** nộp Cục A05 trong vòng **60 ngày** kể từ ngày bắt đầu xử lý / chuyển dữ liệu.
+- **Thời hạn phản hồi của Cục A05**: **11 ngày làm việc** kể từ ngày tiếp nhận hồ sơ hợp lệ.
+- **Cập nhật hồ sơ**: Cập nhật định kỳ mỗi **6 tháng** nếu có thay đổi, hoặc thông báo trong vòng **10 ngày** khi có thay đổi lớn (thay đổi mục đích, loại dữ liệu nhạy cảm, bên nhận ở nước ngoài).
+- **Chế tài xử phạt tối đa**: Lên đến **5% doanh thu năm trước liền kề tại Việt Nam** hoặc **3 tỷ đồng** (3.000.000.000 VNĐ) đối với các hành vi vi phạm nghiêm trọng.
+
+## 5. Quy chuẩn Thể thức Văn bản theo Nghị định 30/2020/NĐ-CP
+
+Khi in hoặc xuất tài liệu pháp lý tiếng Việt (Chính sách bảo mật, DPIA, Phiếu đồng ý):
+- **Khổ giấy**: A4 (210mm x 297mm).
+- **Lề trang**: Trên 20-25mm, Dưới 20-25mm, Trái 30-35mm, Phải 15-20mm.
+- **Phông chữ**: Times New Roman, cỡ chữ 13-14pt, giãn dòng 1.3-1.5.
+- **Quốc hiệu và Tiêu ngữ**: Tên cơ quan/tổ chức (trái) và `CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM / Độc lập - Tự do - Hạnh phúc` (phải).
+- **Chữ ký**: Khối ký tên (`ĐẠI DIỆN TỔ CHỨC` / `NGƯỜI LẬP HỒ SƠ`) kèm địa danh, ngày tháng năm.

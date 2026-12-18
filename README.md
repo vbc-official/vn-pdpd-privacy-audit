@@ -1,13 +1,14 @@
 # vn-pdpd-privacy-audit
 
-Bộ công cụ kiểm toán tuân thủ và tạo biểu mẫu pháp lý không phụ thuộc thư viện ngoài cho **Bảo vệ dữ liệu cá nhân Việt Nam** (**Nghị định 13/2023/NĐ-CP** và **Luật Bảo vệ dữ liệu cá nhân 2025/2026**).
+Bộ công cụ kiểm toán tuân thủ và tạo biểu mẫu pháp lý không phụ thuộc thư viện ngoài cho **Bảo vệ dữ liệu cá nhân Việt Nam** theo **Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15** (hiệu lực từ 01/01/2026) và **Nghị định số 356/2025/NĐ-CP** (ban hành 31/12/2025, hiệu lực từ 01/01/2026, thay thế Nghị định 13/2023/NĐ-CP).
 
 ## Tính năng chính
 
-- **Kiểm toán 11 nội dung công khai bắt buộc (Điều 13)**: Kiểm tra cấu hình JSON và chính sách bảo mật HTML đầy đủ 11 nội dung bắt buộc (mục đích xử lý, loại dữ liệu cơ bản/nhạy cảm, cách thức xử lý, bên thứ ba liên quan, rủi ro và hậu quả, thời gian lưu trữ, quyền của chủ thể dữ liệu, quy trình xóa/hạn chế xử lý theo SLA 72 giờ, thông tin bên kiểm soát dữ liệu, liên hệ DPO, thông báo chuyển dữ liệu ra nước ngoài).
-- **Quét đồng ý (Consent) và Cookie (Điều 11)**: Quét mã HTML/JS để phát hiện ô tích chọn sẵn (pre-ticked checkbox), thiếu banner thông báo cookie, thiếu nút từ chối ngang hàng, thiếu liên kết rút lại sự đồng ý và các mã theo dõi bên thứ ba (GTM/GA, Meta Pixel, TikTok, Hotjar, Mixpanel, Segment).
-- **Tạo hồ sơ DPIA và Chuyển dữ liệu ra nước ngoài (Điều 24 và Điều 25)**: Xuất checklist Hồ sơ đánh giá tác động xử lý dữ liệu cá nhân (DPIA) và Đánh giá tác động chuyển dữ liệu cá nhân ra nước ngoài phục vụ nộp Cục A05 (Bộ Công an) trong thời hạn 60 ngày.
-- **Biểu mẫu chuẩn Nghị định 30/2020/NĐ-CP**: Chính sách bảo mật tiếng Việt khổ A4 sẵn sàng in (`templates/privacy-policy-nd30.html`) và công cụ tạo Phiếu đồng ý (Consent Form).
+- **Kiểm toán 11 nội dung công khai bắt buộc (Luật 91/2025/QH15 & NĐ 356/2025/NĐ-CP)**: Kiểm tra cấu hình JSON và chính sách bảo mật HTML đầy đủ 11 nội dung bắt buộc, phân loại dữ liệu mới (loại bỏ CMND 9 số/MST/BHXH riêng lẻ khỏi dữ liệu cơ bản; mở rộng dữ liệu nhạy cảm gồm theo dõi hành vi trên không gian mạng, lịch sử đăng nhập/giao dịch ngân hàng, chứng khoán, bảo hiểm, toàn bộ hành vi vi phạm pháp luật) và SLA kép (**<= 02 ngày làm việc** phản hồi ban đầu, **<= 20 ngày** hoàn tất xóa toàn bộ dữ liệu, nghiêm cấm khôi phục dữ liệu đã xóa).
+- **Đánh giá miễn trừ 5 năm cho SME, Startup, Siêu nhỏ, Hộ kinh doanh (Điều 41 NĐ 356/2025/NĐ-CP)**: Tự động xét điều kiện miễn trừ lập DPIA/chỉ định DPO trừ khi kinh doanh dịch vụ xử lý dữ liệu, xử lý dữ liệu nhạy cảm hoặc từ 100.000 chủ thể dữ liệu trở lên.
+- **Quét đồng ý (Consent), Cookie và Luật lỗi thời (`OUTDATED_LAW`)**: Quét mã HTML/JS để phát hiện ô tích chọn sẵn, thiếu banner cookie, thiếu nút từ chối ngang hàng, thiếu liên kết rút lại sự đồng ý, gắn cờ trình theo dõi hành vi (`Meta Pixel`, `TikTok Pixel`, `Hotjar`, `Mixpanel`, `GA4`) là dữ liệu nhạy cảm và cảnh báo `OUTDATED_LAW` nếu tài liệu vẫn viện dẫn Nghị định 13/2023/NĐ-CP còn hiệu lực.
+- **Tạo hồ sơ DPIA và Chuyển dữ liệu ra nước ngoài**: Xuất checklist Hồ sơ DPIA và Chuyển dữ liệu ra nước ngoài chuẩn nộp **01 bản gốc** cho **Cục A05 (Bộ Công an)** trong **60 ngày** (A05 phản hồi trong **11 ngày làm việc**, cập nhật định kỳ **6 tháng** hoặc **10 ngày** khi có thay đổi lớn; cảnh báo mức phạt tối đa **5% doanh thu năm trước tại Việt Nam** hoặc **3 tỷ đồng**).
+- **Biểu mẫu chuẩn Nghị định 30/2020/NĐ-CP**: Chính sách bảo mật tiếng Việt khổ A4 sẵn sàng in (`templates/privacy-policy-nd30.html`) và công cụ tạo Phiếu đồng ý.
 
 ## Đầu vào và Đầu ra
 
@@ -33,7 +34,7 @@ python scripts/pdpd_audit.py templates/privacy-policy-nd30.html --format json
 # Tạo checklist DPIA & Chuyển dữ liệu ra nước ngoài (Node 26 native TypeScript)
 node scripts/dpia_generator.ts --input templates/sample-app-config.json --format md
 
-# Quét HTML/JS tìm banner cookie & trình theo dõi bên thứ ba (Node 26)
+# Quét HTML/JS tìm banner cookie & trình theo dõi hành vi (Node 26)
 node scripts/consent_scanner.js templates/privacy-policy-nd30.html --json
 
 # Script chạy tổng hợp trên POSIX Bash / Windows PowerShell
