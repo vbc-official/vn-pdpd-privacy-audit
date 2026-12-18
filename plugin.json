@@ -1,10 +1,11 @@
 {
   "name": "vn-pdpd-privacy-audit",
+  "displayName": "Kiểm toán Bảo vệ Dữ liệu Cá nhân Việt Nam (NĐ 13/2023 & Luật BVDLCN)",
   "version": "1.0.0",
-  "description": "Audit apps and websites for Vietnam PDPD compliance (Decree 13/2023/ND-CP & PDP Law 2025/2026), scan consent/cookies, and generate ND 30/2020 DPIA and privacy templates.",
+  "description": "Kiểm toán tuân thủ Bảo vệ dữ liệu cá nhân Việt Nam (NĐ 13/2023/NĐ-CP & Luật BVDLCN 2025/2026), quét consent/cookie và tạo hồ sơ DPIA chuẩn NĐ 30/2020.",
   "repository": "https://github.com/vbc-official/vn-pdpd-privacy-audit",
   "license": "MIT",
-  "author": "Vietnam Enterprise Community Development Co., Ltd. (VBC)",
+  "author": "Cộng đồng Doanh nghiệp Việt Nam (VBC)",
   "keywords": [
     "vietnam",
     "pdpd",
@@ -12,5 +13,10 @@
     "dpia",
     "privacy-audit",
     "nd30-2020"
+  ],
+  "suggestedPrompts": [
+    "Kiểm toán file cấu hình hoặc chính sách bảo mật HTML theo 11 nội dung Điều 13 NĐ 13/2023/NĐ-CP",
+    "Quét banner cookie, ô tích đồng ý (consent) và các mã theo dõi bên thứ ba theo Điều 11",
+    "Tạo checklist Hồ sơ đánh giá tác động xử lý dữ liệu cá nhân (DPIA) và chuyển dữ liệu ra nước ngoài (Điều 24-25)"
   ]
 }

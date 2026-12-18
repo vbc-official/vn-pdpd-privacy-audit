@@ -1,50 +1,46 @@
 # vn-pdpd-privacy-audit
 
-Zero-dependency compliance auditing and legal template toolkit for **Vietnam Personal Data Protection** (**Decree 13/2023/ND-CP** & **Law on Personal Data Protection 2025/2026**).
+Bộ công cụ kiểm toán tuân thủ và tạo biểu mẫu pháp lý không phụ thuộc thư viện ngoài cho **Bảo vệ dữ liệu cá nhân Việt Nam** (**Nghị định 13/2023/NĐ-CP** và **Luật Bảo vệ dữ liệu cá nhân 2025/2026**).
 
-Bo cong cu kiem toan tuan thu va tao bieu mau phap ly khong phu thuoc thu vien ngoai cho **Bao ve du lieu ca nhan Viet Nam** (**Nghi dinh 13/2023/ND-CP** & **Luat Bao ve du lieu ca nhan 2025/2026**).
+## Tính năng chính
 
----
+- **Kiểm toán 11 nội dung công khai bắt buộc (Điều 13)**: Kiểm tra cấu hình JSON và chính sách bảo mật HTML đầy đủ 11 nội dung bắt buộc (mục đích xử lý, loại dữ liệu cơ bản/nhạy cảm, cách thức xử lý, bên thứ ba liên quan, rủi ro và hậu quả, thời gian lưu trữ, quyền của chủ thể dữ liệu, quy trình xóa/hạn chế xử lý theo SLA 72 giờ, thông tin bên kiểm soát dữ liệu, liên hệ DPO, thông báo chuyển dữ liệu ra nước ngoài).
+- **Quét đồng ý (Consent) và Cookie (Điều 11)**: Quét mã HTML/JS để phát hiện ô tích chọn sẵn (pre-ticked checkbox), thiếu banner thông báo cookie, thiếu nút từ chối ngang hàng, thiếu liên kết rút lại sự đồng ý và các mã theo dõi bên thứ ba (GTM/GA, Meta Pixel, TikTok, Hotjar, Mixpanel, Segment).
+- **Tạo hồ sơ DPIA và Chuyển dữ liệu ra nước ngoài (Điều 24 và Điều 25)**: Xuất checklist Hồ sơ đánh giá tác động xử lý dữ liệu cá nhân (DPIA) và Đánh giá tác động chuyển dữ liệu cá nhân ra nước ngoài phục vụ nộp Cục A05 (Bộ Công an) trong thời hạn 60 ngày.
+- **Biểu mẫu chuẩn Nghị định 30/2020/NĐ-CP**: Chính sách bảo mật tiếng Việt khổ A4 sẵn sàng in (`templates/privacy-policy-nd30.html`) và công cụ tạo Phiếu đồng ý (Consent Form).
 
-## Capabilities / Tinh nang chinh
+## Đầu vào và Đầu ra
 
-- **11 Mandatory Disclosures Audit (Article 13)**: Checks JSON configs and HTML privacy policies for all 11 required disclosures (purpose, data types, processing methods, third parties, risks, retention, subject rights, deletion/restriction 72h SLA, controller identity, DPO contact, cross-border notice).
-- **Consent & Cookie Scanner (Article 11)**: Scans HTML/JS files for pre-ticked checkboxes, cookie consent banners, reject-button parity, withdrawal links, and third-party trackers.
-- **DPIA & Cross-Border Transfer Generator (Articles 24 & 25)**: Produces structured DPIA and Cross-Border Transfer Impact Assessment checklists for 60-day A05 filing.
-- **Decree 30/2020/ND-CP Legal Templates**: Ready-to-print A4 Vietnamese Privacy Policy (`templates/privacy-policy-nd30.html`) and Consent Form generator.
+- **Đầu vào**: File JSON cấu hình quyền riêng tư ứng dụng (`templates/sample-app-config.json`), trang web hoặc chính sách bảo mật HTML (`templates/privacy-policy-nd30.html`), hoặc thư mục mã nguồn.
+- **Đầu ra**: Báo cáo kiểm toán tuân thủ (`json` hoặc `md`), checklist DPIA (`md` hoặc `json`), tóm tắt kết quả quét consent/cookie và các biểu mẫu pháp lý tiếng Việt.
 
-## Inputs & Outputs / Dau vao & Dau ra
+## Cài đặt
 
-- **Inputs**: Application privacy config JSON (`templates/sample-app-config.json`), HTML privacy policies or web pages (`templates/privacy-policy-nd30.html`), or source directories.
-- **Outputs**: Compliance audit reports (`json` or `md`), DPIA checklists (`md` or `json`), consent scan summaries, and Vietnamese legal templates.
-
-## Installation / Cai dat
-
-No package installation required (`pip` or `npm` dependencies = 0). Requires Python 3.12+ and/or Node.js 26+.
+Không cần cài đặt thư viện ngoài (`pip` hoặc `npm` dependencies = 0). Chỉ cần Python 3.12+ và/hoặc Node.js 26+.
 
 ```bash
 git clone https://github.com/vbc-official/vn-pdpd-privacy-audit.git
 cd vn-pdpd-privacy-audit
 ```
 
-## Primary CLI Commands / Cac lenh CLI chinh
+## Các lệnh CLI chính
 
 ```bash
-# Audit JSON config or HTML privacy policy (Python 3.12 stdlib)
+# Kiểm toán cấu hình JSON hoặc chính sách bảo mật HTML (Python 3.12 stdlib)
 python scripts/pdpd_audit.py templates/sample-app-config.json --format md
 python scripts/pdpd_audit.py templates/privacy-policy-nd30.html --format json
 
-# Generate DPIA & Cross-Border Transfer checklist (Node 26 native TypeScript)
+# Tạo checklist DPIA & Chuyển dữ liệu ra nước ngoài (Node 26 native TypeScript)
 node scripts/dpia_generator.ts --input templates/sample-app-config.json --format md
 
-# Scan HTML/JS for cookie banners & trackers (Node 26)
+# Quét HTML/JS tìm banner cookie & trình theo dõi bên thứ ba (Node 26)
 node scripts/consent_scanner.js templates/privacy-policy-nd30.html --json
 
-# POSIX Bash / Windows PowerShell wrappers
+# Script chạy tổng hợp trên POSIX Bash / Windows PowerShell
 ./scripts/run_pdpd_audit.sh audit templates/sample-app-config.json --format json
 .\scripts\Invoke-PdpdAudit.ps1 -Mode Audit -Target .\templates\sample-app-config.json -Format md
 ```
 
-## License
+## Giấy phép
 
-MIT License - Copyright (c) 2026 Vietnam Enterprise Community Development Co., Ltd. (VBC).
+Giấy phép MIT - Bản quyền (c) 2026 Cộng đồng Doanh nghiệp Việt Nam (VBC).
