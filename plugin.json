@@ -1,0 +1,16 @@
+{
+  "name": "vn-pdpd-privacy-audit",
+  "version": "1.0.0",
+  "description": "Audit apps and websites for Vietnam PDPD compliance (Decree 13/2023/ND-CP & PDP Law 2025/2026), scan consent/cookies, and generate ND 30/2020 DPIA and privacy templates.",
+  "repository": "https://github.com/vbc-official/vn-pdpd-privacy-audit",
+  "license": "MIT",
+  "author": "Vietnam Enterprise Community Development Co., Ltd. (VBC)",
+  "keywords": [
+    "vietnam",
+    "pdpd",
+    "nd13-2023",
+    "dpia",
+    "privacy-audit",
+    "nd30-2020"
+  ]
+}

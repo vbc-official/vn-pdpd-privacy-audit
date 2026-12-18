@@ -1,0 +1,89 @@
+{
+  "organization": {
+    "name": "Cong ty TNHH Example Vietnam",
+    "tax_id": "0100000000",
+    "address": "Tang 10, Toa nha Example, 01 Pho Hue, Quan Hai Ba Trung, Ha Noi",
+    "website": "https://example.vn",
+    "dpo_name": "Nguyen Van A",
+    "dpo_email": "dpo@example.vn",
+    "dpo_phone": "+84-24-0000-0000"
+  },
+  "application": {
+    "name": "Example Portal",
+    "type": "web",
+    "processes_sensitive_data": true,
+    "processes_children_data": false,
+    "estimated_subjects": 25000
+  },
+  "data_categories": {
+    "basic": [
+      "Ho va ten",
+      "Email",
+      "So dien thoai",
+      "Dia chi IP",
+      "Lich su dang nhap"
+    ],
+    "sensitive": [
+      "Thong tin tai khoan ngan hang / thanh toan"
+    ]
+  },
+  "processing": {
+    "purposes": [
+      "Cung cap dich vu tai khoan va xac thuc nguoi dung",
+      "Xu ly thanh toan va xuat hoa don dien tu",
+      "Cham soc khach hang va ho tro ky thuat"
+    ],
+    "methods": [
+      "Thu thap qua bieu mau dang ky truc tuyen",
+      "Ma hoa TLS 1.3 khi truyen tai va AES-256 khi luu tru",
+      "Kiem soat truy cap theo vai tro (RBAC)"
+    ],
+    "retention_months": 36,
+    "deletion_sla_hours": 72
+  },
+  "consent": {
+    "explicit_checkbox": true,
+    "granular_purposes": true,
+    "pre_ticked": false,
+    "withdrawal_url": "https://example.vn/privacy/withdraw",
+    "cookie_banner_present": true,
+    "blocks_non_essential_before_consent": true
+  },
+  "third_parties": [
+    {
+      "name": "Example Cloud Hosting Pte. Ltd.",
+      "role": "Data Processor (Cloud Infrastructure)",
+      "country": "Singapore",
+      "dpa_signed": true
+    },
+    {
+      "name": "Example Analytics Corp.",
+      "role": "Analytics Provider",
+      "country": "United States",
+      "dpa_signed": true
+    }
+  ],
+  "cross_border_transfer": {
+    "enabled": true,
+    "destination_countries": ["Singapore", "United States"],
+    "safeguards": [
+      "Data Processing Agreement (DPA) with Standard Contractual Clauses",
+      "End-to-end TLS encryption and customer-managed keys",
+      "Access restricted to authorized personnel under NDA"
+    ],
+    "a05_filing_prepared": true
+  },
+  "privacy_policy_disclosures": {
+    "purpose": true,
+    "data_types": true,
+    "processing_methods": true,
+    "third_parties": true,
+    "risks_and_consequences": true,
+    "retention_period": true,
+    "subject_rights": true,
+    "deletion_restriction_process": true,
+    "controller_identity": true,
+    "dpo_contact": true,
+    "cross_border_notice": true
+  }
+}
